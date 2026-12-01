@@ -23,12 +23,14 @@ class AttendanceLog extends Model
         'employee_id',
         'school_id',
         'log_type',
+        'log_date',
         'timestamp',
         'gate_station',
         'remarks',
     ];
 
     protected $casts = [
+        'log_date' => 'date:Y-m-d',
         'timestamp' => 'datetime',
     ];
 

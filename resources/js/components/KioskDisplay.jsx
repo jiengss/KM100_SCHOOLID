@@ -234,9 +234,14 @@ export default function KioskDisplay({
                           </span>
                         </div>
                       </div>
-                      <span className="font-mono text-xs sm:text-sm font-black bg-white dark:bg-black/60 px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-xl border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white shadow-inner flex-shrink-0 ml-2">
-                        {new Date(lastScanResult.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
-                      </span>
+                      <div className="bg-white dark:bg-black/60 px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-xl border border-slate-200 dark:border-white/10 text-slate-900 dark:text-white shadow-inner flex-shrink-0 ml-2 text-right">
+                        <span className="font-mono text-xs sm:text-sm font-black block leading-tight">
+                          {new Date(lastScanResult.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
+                        </span>
+                        <span className="font-mono text-[10px] sm:text-[11px] font-bold text-slate-500 dark:text-slate-400 block leading-tight">
+                          {new Date(lastScanResult.timestamp).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })}
+                        </span>
+                      </div>
                     </div>
 
                     {/* Big Photo Frame */}

@@ -40,7 +40,11 @@ class AttendanceController extends Controller
         }
 
         if ($request->filled('date')) {
-            $query->whereDate('timestamp', $request->date);
+            $date = $request->date;
+            $query->where(function ($q) use ($date) {
+                $q->where('log_date', $date)
+                  ->orWhereDate('timestamp', $date);
+            });
         }
 
         if ($request->filled('course_strand')) {
@@ -63,6 +67,7 @@ class AttendanceController extends Controller
             'employee_id' => 'nullable|uuid',
             'school_id' => 'required|string',
             'log_type' => 'required|in:IN,OUT',
+            'log_date' => 'nullable|date',
             'timestamp' => 'nullable|date',
             'gate_station' => 'nullable|string|max:100',
             'remarks' => 'nullable|string',
@@ -87,6 +92,13 @@ class AttendanceController extends Controller
             }
         }
 
+        $ts = !empty($validated['timestamp'])
+            ? Carbon::parse($validated['timestamp'])->timezone(config('app.timezone', 'Asia/Manila'))
+            : Carbon::now();
+        $logDate = !empty($validated['log_date'])
+            ? Carbon::parse($validated['log_date'])->toDateString()
+            : $ts->toDateString();
+
         $log = AttendanceLog::create([
             'id' => (string) Str::uuid(),
             'person_type' => $personType,
@@ -94,7 +106,8 @@ class AttendanceController extends Controller
             'employee_id' => $employeeId,
             'school_id' => $validated['school_id'],
             'log_type' => $validated['log_type'],
-            'timestamp' => !empty($validated['timestamp']) ? Carbon::parse($validated['timestamp']) : Carbon::now(),
+            'log_date' => $logDate,
+            'timestamp' => $ts,
             'gate_station' => $validated['gate_station'] ?? 'Main Gate Kiosk',
             'remarks' => $validated['remarks'] ?? 'Normal',
         ]);

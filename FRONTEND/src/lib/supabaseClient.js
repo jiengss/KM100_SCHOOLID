@@ -227,6 +227,7 @@ export const dbService = {
     const targetPerson = employee || student || person || {};
     const schoolId = targetPerson.school_id || targetPerson.employee_id || '';
     const timestamp = new Date().toISOString();
+    const logDate = new Date().toLocaleDateString('en-CA');
 
     const payload = {
       person_type: isEmp ? 'EMPLOYEE' : 'STUDENT',
@@ -234,6 +235,7 @@ export const dbService = {
       employee_id: isEmp ? targetPerson.id : null,
       school_id: schoolId,
       log_type: logType,
+      log_date: logDate,
       timestamp,
       gate_station: gate,
       remarks
