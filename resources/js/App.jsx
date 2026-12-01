@@ -144,7 +144,7 @@ export default function App() {
       } catch (e) {}
     }
 
-    // Smooth cinematic transition before displaying the Admin Dashboard
+    // Smooth cinematic transition: 650ms display, then reveal Admin Dashboard
     setTimeout(() => {
       setCurrentUser(user);
       setCurrentPortal('admin');
@@ -153,7 +153,7 @@ export default function App() {
       setTimeout(() => {
         setIsLoggingIn(false);
       }, 350);
-    }, 750);
+    }, 650);
   };
 
   const handleLogout = () => {
@@ -642,7 +642,7 @@ export default function App() {
                   alt="KM100 Logo"
                   className="w-full h-full object-contain"
                 />
-                <div className="absolute -bottom-1 -right-1 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-emerald-600 border-2 border-white dark:border-darkbg-950 flex items-center justify-center text-white">
+                <div className="absolute -bottom-1 -right-1 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-orange-600 border-2 border-white dark:border-darkbg-950 flex items-center justify-center text-white">
                   <ShieldCheck className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                 </div>
               </div>
@@ -651,13 +651,13 @@ export default function App() {
                 KM100 <span className="text-orange-600 dark:text-orange-400">Admin Portal</span>
               </h2>
               <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5 sm:mt-1">
-                KM100 Skills and Training Center, Inc. • Preparing Dashboard
+                KM100 Skills and Training Center, Inc. • Session Login
               </p>
 
-              {/* Status Message */}
+              {/* Status Message matching logout alert */}
               <div className="w-full mt-5 flex items-center justify-center gap-2.5 p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs font-bold animate-fade-in">
                 <CheckCircle2 className="w-4 h-4 flex-shrink-0 animate-bounce" />
-                <span>Access verified! Loading Admin Dashboard...</span>
+                <span>Signed in successfully! Entering Admin Dashboard...</span>
               </div>
 
               {/* Progress Loading Bar */}
