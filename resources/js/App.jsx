@@ -120,13 +120,40 @@ export default function App() {
   const [isCardModalOpen, setIsCardModalOpen] = useState(false);
   const [selectedStudentForCard, setSelectedStudentForCard] = useState(null);
   const [isSupabaseModalOpen, setIsSupabaseModalOpen] = useState(false);
+  const [isLoggingIn, setIsLoggingIn] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
 
   // Authentication Handlers
   const handleAuthSuccess = (user) => {
-    setCurrentUser(user);
-    setCurrentPortal('admin');
-    localStorage.setItem('km100_current_portal', 'admin');
+    setIsLoggingIn(true);
+
+    // Subtle ascending audio cue on sign in
+    if (soundEnabled) {
+      try {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.frequency.setValueAtTime(330, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(660, audioCtx.currentTime + 0.25);
+        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.25);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.25);
+      } catch (e) {}
+    }
+
+    // Smooth cinematic transition before displaying the Admin Dashboard
+    setTimeout(() => {
+      setCurrentUser(user);
+      setCurrentPortal('admin');
+      localStorage.setItem('km100_current_portal', 'admin');
+
+      setTimeout(() => {
+        setIsLoggingIn(false);
+      }, 350);
+    }, 750);
   };
 
   const handleLogout = () => {
@@ -599,6 +626,48 @@ export default function App() {
         onClose={() => setIsAdminAuthModalOpen(false)}
         onAuthSuccess={handleAuthSuccess}
       />
+
+      {/* Login Transition Screen before displaying Admin Dashboard */}
+      {isLoggingIn && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-950/85 backdrop-blur-md animate-fade-in">
+          <div className="relative w-full max-w-md bg-white dark:bg-darkbg-950 border border-slate-200 dark:border-orange-500/30 rounded-2xl sm:rounded-3xl shadow-2xl dark:shadow-[0_0_50px_rgba(249,115,22,0.15)] overflow-hidden flex flex-col animate-scale-in">
+            {/* Top Header Glow Ribbon */}
+            <div className="h-1.5 w-full bg-gradient-to-r from-orange-500 via-amber-400 to-orange-600 flex-shrink-0" />
+
+            <div className="p-6 sm:p-8 flex flex-col items-center text-center">
+              {/* Logo & Seal Header */}
+              <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-orange-50 dark:bg-darkbg-900 border border-orange-500/40 p-1.5 shadow-xl shadow-orange-500/10 mb-2.5 sm:mb-3 flex items-center justify-center">
+                <img
+                  src="/km100-logo.png"
+                  alt="KM100 Logo"
+                  className="w-full h-full object-contain"
+                />
+                <div className="absolute -bottom-1 -right-1 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-emerald-600 border-2 border-white dark:border-darkbg-950 flex items-center justify-center text-white">
+                  <ShieldCheck className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                </div>
+              </div>
+
+              <h2 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white tracking-tight uppercase">
+                KM100 <span className="text-orange-600 dark:text-orange-400">Admin Portal</span>
+              </h2>
+              <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5 sm:mt-1">
+                KM100 Skills and Training Center, Inc. • Preparing Dashboard
+              </p>
+
+              {/* Status Message */}
+              <div className="w-full mt-5 flex items-center justify-center gap-2.5 p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs font-bold animate-fade-in">
+                <CheckCircle2 className="w-4 h-4 flex-shrink-0 animate-bounce" />
+                <span>Access verified! Loading Admin Dashboard...</span>
+              </div>
+
+              {/* Progress Loading Bar */}
+              <div className="w-full mt-4 bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                <div className="h-full bg-gradient-to-r from-orange-500 via-amber-400 to-orange-600 rounded-full animate-pulse w-full" />
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Logout Transition Screen - Styled Identical to AdminAuthModal Login */}
       {isLoggingOut && (
