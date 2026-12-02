@@ -5,7 +5,11 @@ export const COURSE_OPTIONS = [
   "Electronics Engineering Technology (3 Year Diploma)",
   "Tourism Technology (3 Year Diploma)",
   "Culinary Arts Technology (3 Year Diploma)",
-  "Restaurant Operations Technology (3 Year Diploma)"
+  "Restaurant Operations Technology (3 Year Diploma)",
+  "Bread and Pastry Production (NC II)",
+  "Driving School (NC II)",
+  "Shielded Metal Arc Welding (NC II)",
+  "Computer System Servicing (NC II)"
 ];
 
 export const EMPLOYEE_ROLES = [

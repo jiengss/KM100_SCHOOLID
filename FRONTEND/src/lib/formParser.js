@@ -7,6 +7,18 @@ export function matchTechnologyCourse(rawText) {
   if (!rawText) return COURSE_OPTIONS[0];
   const text = rawText.toLowerCase().trim();
 
+  if (text.includes('servicing') || text.includes('css')) {
+    return 'Computer System Servicing (NC II)';
+  }
+  if (text.includes('bread') || text.includes('pastry') || text.includes('bpp') || text.includes('baking')) {
+    return 'Bread and Pastry Production (NC II)';
+  }
+  if (text.includes('driving')) {
+    return 'Driving School (NC II)';
+  }
+  if (text.includes('welding') || text.includes('shielded') || text.includes('smaw') || text.includes('arc')) {
+    return 'Shielded Metal Arc Welding (NC II)';
+  }
   if (text.includes('computer') || text.includes('cet') || text.includes('programming') || text.includes('software')) {
     return 'Computer Engineering Technology (3 Year Diploma)';
   }

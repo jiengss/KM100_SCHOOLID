@@ -21,6 +21,74 @@ import {
 function getCourseConfig(courseStrand = '') {
   const normalized = (courseStrand || '').toLowerCase();
 
+  if (normalized.includes('servicing') || normalized.includes('css')) {
+    return {
+      department: 'DEPT. OF COMPUTER SERVICING',
+      shortCode: 'CSS',
+      ncBadge: 'COMPUTER SYSTEM SERVICING (NC II)',
+      headerBg: 'bg-gradient-to-r from-sky-900 via-indigo-950 to-blue-900',
+      headerHex: '#0c4a6e',
+      accentColor: 'text-sky-600',
+      badgeBg: 'bg-sky-100 text-sky-800 border-sky-300',
+      badgeHex: '#e0f2fe',
+      badgeTextHex: '#075985',
+      badgeBorderHex: '#7dd3fc',
+      photoRing: 'border-sky-500',
+      photoRingHex: '#0ea5e9',
+      Icon: Cpu
+    };
+  }
+  if (normalized.includes('bread') || normalized.includes('pastry')) {
+    return {
+      department: 'DEPT. OF BREAD & PASTRY',
+      shortCode: 'BPP',
+      ncBadge: 'BREAD & PASTRY PRODUCTION (NC II)',
+      headerBg: 'bg-gradient-to-r from-amber-950 via-orange-950 to-rose-950',
+      headerHex: '#451a03',
+      accentColor: 'text-amber-700',
+      badgeBg: 'bg-orange-100 text-orange-800 border-orange-300',
+      badgeHex: '#ffedd5',
+      badgeTextHex: '#9a3412',
+      badgeBorderHex: '#fdba74',
+      photoRing: 'border-amber-600',
+      photoRingHex: '#d97706',
+      Icon: Utensils
+    };
+  }
+  if (normalized.includes('driving')) {
+    return {
+      department: 'DEPT. OF DRIVING & AUTOMOTIVE',
+      shortCode: 'DRV',
+      ncBadge: 'DRIVING SCHOOL (NC II)',
+      headerBg: 'bg-gradient-to-r from-slate-900 via-zinc-900 to-slate-800',
+      headerHex: '#0f172a',
+      accentColor: 'text-slate-700',
+      badgeBg: 'bg-slate-100 text-slate-800 border-slate-300',
+      badgeHex: '#f1f5f9',
+      badgeTextHex: '#1e293b',
+      badgeBorderHex: '#cbd5e1',
+      photoRing: 'border-slate-600',
+      photoRingHex: '#475569',
+      Icon: Compass
+    };
+  }
+  if (normalized.includes('welding') || normalized.includes('shielded') || normalized.includes('smaw')) {
+    return {
+      department: 'DEPT. OF WELDING & METALS',
+      shortCode: 'SMAW',
+      ncBadge: 'SHIELDED METAL ARC WELDING (NC II)',
+      headerBg: 'bg-gradient-to-r from-red-950 via-orange-950 to-amber-950',
+      headerHex: '#450a0a',
+      accentColor: 'text-orange-600',
+      badgeBg: 'bg-orange-100 text-orange-800 border-orange-300',
+      badgeHex: '#ffedd5',
+      badgeTextHex: '#9a3412',
+      badgeBorderHex: '#fdba74',
+      photoRing: 'border-orange-500',
+      photoRingHex: '#f97316',
+      Icon: Zap
+    };
+  }
   if (normalized.includes('computer')) {
     return {
       department: 'DEPT. OF COMPUTER ENGINEERING',

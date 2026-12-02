@@ -60,10 +60,10 @@ export default function AdminDashboard({
     let icon = Award;
     if (course.includes('Computer')) icon = Cpu;
     else if (course.includes('Hospitality')) icon = Sparkles;
-    else if (course.includes('Electrical')) icon = Zap;
+    else if (course.includes('Electrical') || course.includes('Welding')) icon = Zap;
     else if (course.includes('Electronics')) icon = Radio;
-    else if (course.includes('Tourism')) icon = Compass;
-    else if (course.includes('Culinary')) icon = Utensils;
+    else if (course.includes('Tourism') || course.includes('Driving')) icon = Compass;
+    else if (course.includes('Culinary') || course.includes('Bread')) icon = Utensils;
     else if (course.includes('Restaurant')) icon = Coffee;
 
     return {

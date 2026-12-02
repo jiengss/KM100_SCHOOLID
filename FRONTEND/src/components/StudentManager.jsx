@@ -348,7 +348,7 @@ export default function StudentManager({
             onChange={(e) => setSelectedCourse(e.target.value)}
             className="w-full appearance-none bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-700 focus:border-[#f97316] focus:ring-1 focus:ring-[#f97316]/30 rounded-xl pl-10 pr-10 py-2.5 text-xs text-slate-900 dark:text-white font-semibold focus:outline-none transition cursor-pointer shadow-xs"
           >
-            <option value="ALL">All 3 Year Diploma Courses ({students.length})</option>
+            <option value="ALL">All Courses — Diploma & NC II ({students.length})</option>
             {COURSE_OPTIONS.map((course) => {
               const count = students.filter(s => s.course_strand === course).length;
               return (
