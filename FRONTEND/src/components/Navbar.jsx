@@ -8,8 +8,7 @@ import {
   ArrowRight,
   LogOut, 
   Sun, 
-  Moon, 
-  Briefcase 
+  Moon
 } from 'lucide-react';
 import { playScannerBeep } from '../lib/audioEffects';
 
@@ -112,18 +111,6 @@ export default function Navbar({
               >
                 <Users className="w-3.5 h-3.5" />
                 <span>Students Directory</span>
-              </button>
-
-              <button
-                onClick={() => setAdminTab('staff')}
-                className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold transition-all active:scale-95 ${
-                  adminTab === 'staff'
-                    ? 'bg-slate-900 text-white dark:bg-[#f97316] dark:text-white shadow-sm'
-                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-800'
-                }`}
-              >
-                <Briefcase className="w-3.5 h-3.5" />
-                <span>Faculty & Staff</span>
               </button>
             </nav>
           ) : (
@@ -234,18 +221,6 @@ export default function Navbar({
               >
                 <Users className="w-3.5 h-3.5" />
                 <span>Students</span>
-              </button>
-
-              <button
-                onClick={() => setAdminTab('staff')}
-                className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all active:scale-95 ${
-                  adminTab === 'staff'
-                    ? 'bg-slate-900 text-white dark:bg-[#f97316] dark:text-white shadow-sm'
-                    : 'text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700'
-                }`}
-              >
-                <Briefcase className="w-3.5 h-3.5" />
-                <span>Faculty & Staff</span>
               </button>
             </div>
           </div>

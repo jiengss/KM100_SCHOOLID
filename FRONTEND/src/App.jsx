@@ -4,7 +4,6 @@ import KioskDisplay from './components/KioskDisplay';
 import AdminDashboard from './components/AdminDashboard';
 import AttendanceLogView from './components/AttendanceLogView';
 import StudentManager from './components/StudentManager';
-import StaffManager from './components/StaffManager';
 import CameraScannerModal from './components/CameraScannerModal';
 import ManualScanModal from './components/ManualScanModal';
 import StudentIdCardModal from './components/StudentIdCardModal';
@@ -34,10 +33,10 @@ export default function App() {
     return 'gate';
   });
 
-  // Admin sub-navigation: 'dashboard', 'attendance', 'students', 'staff'
+  // Admin sub-navigation: 'dashboard', 'attendance', 'students'
   const [adminTab, setAdminTab] = useState(() => {
     const savedTab = localStorage.getItem('km100_admin_tab');
-    return savedTab || 'dashboard';
+    return savedTab && savedTab !== 'staff' ? savedTab : 'dashboard';
   });
 
   // Persist portal state across browser reloads
@@ -541,16 +540,6 @@ export default function App() {
                       onDeleteStudent={handleDeleteStudent}
                       onOpenCardModal={handleOpenCardModal}
                       isSupabaseConfigured={isSupabaseConfigured}
-                      theme={theme}
-                    />
-                  )}
-
-                  {adminTab === 'staff' && (
-                    <StaffManager
-                      employees={employees}
-                      onAddEmployee={handleAddEmployee}
-                      onUpdateEmployee={handleUpdateEmployee}
-                      onDeleteEmployee={handleDeleteEmployee}
                       theme={theme}
                     />
                   )}
