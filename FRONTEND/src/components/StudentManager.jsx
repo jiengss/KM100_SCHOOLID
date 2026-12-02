@@ -31,7 +31,7 @@ import {
   FileSpreadsheet,
   Download
 } from 'lucide-react';
-import { COURSE_OPTIONS } from '../lib/mockData';
+import { COURSE_OPTIONS, DIPLOMA_COURSES, NCII_COURSES } from '../lib/mockData';
 
 export default function StudentManager({ 
   students, 
@@ -275,7 +275,11 @@ export default function StudentManager({
       student.section?.toLowerCase().includes(searchTerm.toLowerCase()) ||
       student.course_strand?.toLowerCase().includes(searchTerm.toLowerCase());
     
-    const matchesCourse = selectedCourse === 'ALL' || student.course_strand === selectedCourse;
+    const matchesCourse =
+      selectedCourse === 'ALL' ||
+      (selectedCourse === 'GROUP_DIPLOMA' && DIPLOMA_COURSES.includes(student.course_strand)) ||
+      (selectedCourse === 'GROUP_NCII' && NCII_COURSES.includes(student.course_strand)) ||
+      student.course_strand === selectedCourse;
     return matchesSearch && matchesCourse;
   });
 
@@ -341,19 +345,42 @@ export default function StudentManager({
         </div>
 
         {/* 3 Year Diploma Course Filter Dropdown */}
-        <div className="relative sm:w-80">
+        <div className="relative sm:w-64">
           <Filter className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#f97316] pointer-events-none" />
           <select
-            value={selectedCourse}
+            value={DIPLOMA_COURSES.includes(selectedCourse) || selectedCourse === 'GROUP_DIPLOMA' ? selectedCourse : 'ALL'}
             onChange={(e) => setSelectedCourse(e.target.value)}
             className="w-full appearance-none bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-700 focus:border-[#f97316] focus:ring-1 focus:ring-[#f97316]/30 rounded-xl pl-10 pr-10 py-2.5 text-xs text-slate-900 dark:text-white font-semibold focus:outline-none transition cursor-pointer shadow-xs"
           >
-            <option value="ALL">All Courses — Diploma & NC II ({students.length})</option>
-            {COURSE_OPTIONS.map((course) => {
+            <option value="ALL">All 3 Year Diploma ({students.filter(s => DIPLOMA_COURSES.includes(s.course_strand)).length})</option>
+            <option value="GROUP_DIPLOMA">Only 3 Year Diploma Students</option>
+            {DIPLOMA_COURSES.map((course) => {
               const count = students.filter(s => s.course_strand === course).length;
               return (
                 <option key={course} value={course}>
-                  {course} {count > 0 ? `(${count})` : ''}
+                  {course.replace(' (3 Year Diploma)', '')} {count > 0 ? `(${count})` : ''}
+                </option>
+              );
+            })}
+          </select>
+          <ChevronDown className="w-4 h-4 absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+        </div>
+
+        {/* NC II Course Filter Dropdown */}
+        <div className="relative sm:w-64">
+          <Filter className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-blue-500 pointer-events-none" />
+          <select
+            value={NCII_COURSES.includes(selectedCourse) || selectedCourse === 'GROUP_NCII' ? selectedCourse : 'ALL'}
+            onChange={(e) => setSelectedCourse(e.target.value)}
+            className="w-full appearance-none bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-700 focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30 rounded-xl pl-10 pr-10 py-2.5 text-xs text-slate-900 dark:text-white font-semibold focus:outline-none transition cursor-pointer shadow-xs"
+          >
+            <option value="ALL">All NC II Courses ({students.filter(s => NCII_COURSES.includes(s.course_strand)).length})</option>
+            <option value="GROUP_NCII">Only NC II Students</option>
+            {NCII_COURSES.map((course) => {
+              const count = students.filter(s => s.course_strand === course).length;
+              return (
+                <option key={course} value={course}>
+                  {course.replace(' (NC II)', '')} {count > 0 ? `(${count})` : ''}
                 </option>
               );
             })}
@@ -737,21 +764,30 @@ export default function StudentManager({
                 </div>
               </div>
 
-              {/* 3 Year Diploma Course Dropdown */}
+              {/* Program / Course Dropdown (Separated: 3 Year Diploma & NC II) */}
               <div>
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Technology Course (3 Year Diploma) *
+                  Course / Qualification (3 Year Diploma or NC II) *
                 </label>
                 <select
                   value={formData.course_strand}
                   onChange={(e) => setFormData({ ...formData, course_strand: e.target.value })}
                   className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white font-medium focus:outline-none focus:border-blue-500"
                 >
-                  {COURSE_OPTIONS.map((course) => (
-                    <option key={course} value={course}>
-                      {course}
-                    </option>
-                  ))}
+                  <optgroup label="3 Year Diploma Courses">
+                    {DIPLOMA_COURSES.map((course) => (
+                      <option key={course} value={course}>
+                        {course}
+                      </option>
+                    ))}
+                  </optgroup>
+                  <optgroup label="NC II Courses">
+                    {NCII_COURSES.map((course) => (
+                      <option key={course} value={course}>
+                        {course}
+                      </option>
+                    ))}
+                  </optgroup>
                 </select>
               </div>
 
